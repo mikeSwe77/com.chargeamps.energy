@@ -1,0 +1,13 @@
+{
+  "name": "com.chargeamps.energy",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@tsconfig/node16": "^16.1.8",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^25.9.0",
+    "typescript": "^6.0.3"
+  }
+}

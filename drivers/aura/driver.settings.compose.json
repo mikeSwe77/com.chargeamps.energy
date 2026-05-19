@@ -1,0 +1,34 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Account"
+    },
+    "children": [
+      {
+        "id": "email",
+        "type": "text",
+        "label": {
+          "en": "E-mail"
+        }
+      },
+      {
+        "id": "password",
+        "type": "password",
+        "label": {
+          "en": "Password"
+        }
+      },
+      {
+        "id": "apiKey",
+        "type": "password",
+        "label": {
+          "en": "API Key"
+        },
+        "hint": {
+          "en": "Request from support@chargeamps.com"
+        }
+      }
+    ]
+  }
+]

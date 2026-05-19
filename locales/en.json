@@ -1,0 +1,6 @@
+{
+  "error": {
+    "authentication": "Authentication failed — check credentials and API key in device settings.",
+    "api": "Could not reach ChargeAmps — check your internet connection."
+  }
+}

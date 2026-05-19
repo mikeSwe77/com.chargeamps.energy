@@ -1,0 +1,39 @@
+{
+  "name": {
+    "en": "ChargeAmps Aura"
+  },
+  "class": "evcharger",
+  "capabilities": [
+    "measure_power",
+    "meter_power"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [],
+  "icon": "/drivers/aura/assets/aura.svg",
+  "images": {
+    "small": "/drivers/aura/assets/images/small.png",
+    "large": "/drivers/aura/assets/images/large.png",
+    "xlarge": "/drivers/aura/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

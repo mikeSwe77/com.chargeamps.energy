@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font-family: sans-serif; padding: 24px; }
+      input {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        background: #00A651;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.5; cursor: default; }
+      .error { color: #c00; font-size: 13px; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <input id="email"    type="email"    placeholder="E-mail" />
+    <input id="password" type="password" placeholder="Password" />
+    <input id="apiKey"   type="text"     placeholder="API Key (from support@chargeamps.com)" />
+    <button id="btn" onclick="onSubmit()">Connect</button>
+    <div class="error" id="err"></div>
+
+    <script>
+      function onShowView() {
+        HomeyReady();
+      }
+
+      async function onSubmit() {
+        const email    = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const apiKey   = document.getElementById('apiKey').value.trim();
+        const btn      = document.getElementById('btn');
+        const err      = document.getElementById('err');
+
+        if (!email || !password || !apiKey) {
+          err.textContent = 'All fields are required.';
+          return;
+        }
+
+        btn.disabled = true;
+        err.textContent = '';
+
+        try {
+          const ok = await Homey.emit('login', { email, password, apiKey });
+          if (ok) {
+            Homey.nextView();
+          } else {
+            err.textContent = 'Login failed — check your credentials and API key.';
+          }
+        } catch (e) {
+          err.textContent = 'Connection error: ' + e.message;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>
